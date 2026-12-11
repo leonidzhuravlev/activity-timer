@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 
 export const useTimer = (initialTime = 0, initialRunning = false) => {
     const [isRunning, setIsRunning] = useState(initialRunning);
@@ -59,7 +59,7 @@ export const useTimer = (initialTime = 0, initialRunning = false) => {
     };
 
     // Helper to sync state from parent (e.g. after calculating drift)
-    const syncState = (time, running) => {
+    const syncState = useCallback((time, running) => {
         accumulatedTimeRef.current = time;
         setElapsedTime(time);
         setIsRunning(running);
@@ -68,7 +68,7 @@ export const useTimer = (initialTime = 0, initialRunning = false) => {
         } else {
             startTimeRef.current = null;
         }
-    };
+    }, []);
 
     return {
         isRunning,

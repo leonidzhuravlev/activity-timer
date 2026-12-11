@@ -12,7 +12,7 @@ A beautiful and effective time tracking application with a premium glassmorphism
 ## ✨ Features
 
 ### 💾 Core Functionality
-- **State Persistence**: Your timers automatically save and restore - close the tab or refresh the page and continue right where you left off
+- **State Persistence**: Your timers and completed session summary automatically save and restore (working, paused, or finished) — close the tab or refresh the page and continue right where you left off
 - **Smart Time Drift Correction**: Timer catches up for time elapsed while the page was closed
 - **Pause/Resume Workflow**: Take breaks without ending your day! Pause your work session and resume when ready
 - **Work Time Tracking**: Start, pause, resume, and finish your work sessions
@@ -29,8 +29,8 @@ A beautiful and effective time tracking application with a premium glassmorphism
 - **Responsive Layout**: Works perfectly on desktop and mobile
 
 ### 🛠️ Technical
-- **Single-File Build**: Can be run as a standalone HTML file (~157 KB)
-- **LocalStorage Persistence**: All data saved locally in your browser
+- **Single-File Build**: Can be run as a standalone HTML file (~158 KB)
+- **LocalStorage Persistence**: All data saved locally in your browser with resilient JSON parsing error handling
 - **Clean Architecture**: Well-structured code with custom hooks
 
 ## 🎨 Design Highlights
@@ -103,6 +103,10 @@ The project includes an automated deployment pipeline to **GitHub Pages** powere
   - Configured with `pages: write` and `id-token: write` permissions.
   - Uses concurrency group `"pages"` with `cancel-in-progress: false` to guarantee safe, sequential releases.
 
+### Releases
+
+Versioned releases (e.g. `v2.0.0`, `v2.0.1`) are published separately via Git tags and **GitHub Releases**, attaching the standalone `Activity.Timer.html` (built from `dist/index.html`) and `favicon.svg` for offline use.
+
 ## 📁 Project Structure Explained
 
 ### For Development (Source Code)
@@ -135,7 +139,7 @@ node_modules/          ← Installed packages
 
 ```
 dist/
-└── index.html         ← Single-file application (~154 KB)
+└── index.html         ← Single-file application (~158 KB)
 ```
 
 **Purpose:** This is the final product created by `npm run build`.

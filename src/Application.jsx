@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTimer } from './hooks/useTimer';
 import { usePersistence } from './hooks/usePersistence';
 import Controls from './components/Controls';
