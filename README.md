@@ -90,14 +90,14 @@ The project includes an automated deployment pipeline to **GitHub Pages** powere
   - **Manual Trigger (`workflow_dispatch`)**: Can be initiated on-demand from the GitHub Actions tab.
 - **Workflow Pipeline**:
   1. **Build Job (`ubuntu-latest`)**:
-     - Checks out the repository (`actions/checkout@v4`).
-     - Sets up **Node.js 18** with npm dependency caching (`actions/setup-node@v4`).
+     - Checks out the repository (`actions/checkout@v7`).
+     - Sets up **Node.js 22** with npm dependency caching (`actions/setup-node@v7`).
      - Runs clean dependency installation via `npm ci`.
      - Executes `npm run build` to generate the self-contained single-file build in `./dist`.
-     - Uploads the `./dist` folder as a Pages artifact (`actions/upload-pages-artifact@v3`).
+     - Uploads the `./dist` folder as a Pages artifact (`actions/upload-pages-artifact@v5`).
   2. **Deploy Job (`deploy-pages`)**:
      - Waits for the build job to finish (`needs: build`).
-     - Deploys the artifact to **GitHub Pages** using `actions/deploy-pages@v4`.
+     - Deploys the artifact to **GitHub Pages** using `actions/deploy-pages@v5`.
      - Publishes the live application to the GitHub Pages environment.
 - **Permissions & Concurrency**:
   - Configured with `pages: write` and `id-token: write` permissions.
