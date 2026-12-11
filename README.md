@@ -103,9 +103,12 @@ The project includes an automated deployment pipeline to **GitHub Pages** powere
   - Configured with `pages: write` and `id-token: write` permissions.
   - Uses concurrency group `"pages"` with `cancel-in-progress: false` to guarantee safe, sequential releases.
 
-### Releases
+### Releases ([`.github/workflows/release.yml`](.github/workflows/release.yml))
 
-Versioned releases (e.g. `v2.0.0`, `v2.0.1`) are published separately via Git tags and **GitHub Releases**, attaching the standalone `Activity.Timer.html` (built from `dist/index.html`) and `favicon.svg` for offline use.
+Automated **GitHub Releases** are triggered whenever a version tag matching `v*` (for example, `v2.0.2`) is pushed:
+
+- **Triggers**: Pushing a tag like `git tag -a v2.0.2 -m "Release v2.0.2" && git push origin v2.0.2` (regular pushes to `main` only trigger the Pages deployment workflow).
+- **Pipeline**: Checks out the tagged commit, installs dependencies (`npm ci`), runs `npm run lint` and `npm run build`, and creates a GitHub Release with auto-generated release notes plus `Activity.Timer.html` and `favicon.svg` attached for offline download.
 
 ## 📁 Project Structure Explained
 
@@ -114,7 +117,8 @@ Versioned releases (e.g. `v2.0.0`, `v2.0.1`) are published separately via Git ta
 ```
 .github/
 └── workflows/
-    └── deploy.yml     ← CI/CD deployment pipeline (GitHub Pages)
+    ├── deploy.yml     ← CI/CD deployment pipeline (GitHub Pages)
+    └── release.yml    ← Automated GitHub Releases on v* tags
 src/                    ← Your source code
 ├── Application.jsx     ← Main component
 ├── components/         ← UI components (buttons, timers, history)

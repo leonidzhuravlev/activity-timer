@@ -1,0 +1,48 @@
+name: Create GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Prepare release assets
+        run: cp dist/index.html "${{ runner.temp }}/Activity.Timer.html"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release create "$TAG_NAME" \
+            "${{ runner.temp }}/Activity.Timer.html" \
+            dist/favicon.svg \
+            --verify-tag \
+            --title "Activity Timer $TAG_NAME" \
+            --notes "Download **[Activity Timer](https://github.com/$REPO/releases/download/$TAG_NAME/Activity.Timer.html)** and **[favicon](https://github.com/$REPO/releases/download/$TAG_NAME/favicon.svg)** for offline use!" \
+            --generate-notes
